@@ -1,0 +1,45 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: always
+    container_name: devconnect_db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=devconnect
+      - POSTGRES_PASSWORD=connectdev321
+      - POSTGRRS_DB=devconnect
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  
+  # backend:
+  #   build: ../backend
+  #   container_name: devconnect_backend
+  #   depends_on:
+  #     - database
+  #   restart: always
+  #   environment:
+  #     - DATABASE_URL="postgresql://devconnect:connectdev321@localhost:5432/devconnect?schema=public"
+  #     - PORT=8080
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - ../backend:/app
+  #   command: [ 'npm', 'start' ]
+
+  # frontend:
+  #   build: ../frontend
+  #   container_name: devconnect_frontend
+  #   depends_on:
+  #     - backend
+  #   restart: always
+  #   environment:
+  #     - NEXT_PUBLIC_API_URL="http://localhost:8080"
+  #   volumes:
+  #     - ../frontend:/app
+  #   ports:
+  #     - "3000:3000"
+  #   command: [ 'npm', 'run', 'dev' ]
+
+volumes:
+  postgres_data:
